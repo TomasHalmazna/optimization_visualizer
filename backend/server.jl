@@ -394,16 +394,29 @@ function serve_static_file(filename::String)
 end
 
 # Serve common static files
+
 @get "/app.js" function()
-    serve_static_file("app.js")
+serve_static_file("app.js")
 end
+
+
+@get "/plotly-2.27.0.min.js" function()
+serve_static_file("plotly-2.27.0.min.js")
+end
+
+
+@get "/tex-svg.js" function()
+serve_static_file("tex-svg.js")
+end
+
 
 @get "/style.css" function()
-    serve_static_file("style.css")
+serve_static_file("style.css")
 end
 
+
 @get "/index.html" function()
-    serve_static_file("index.html")
+serve_static_file("index.html")
 end
 
 # Used for local development with frontend running on a different port
